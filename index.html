@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>一键测速</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel hero">
+        <div>
+          <p class="eyebrow">Speed Check</p>
+          <h1>一键测试当前网速</h1>
+          <p class="subhead">点击一次即可测试下载速度、延迟，并在你允许后记录当前位置。历史记录只保存在这台浏览器里。</p>
+        </div>
+
+        <button id="startTest" class="start-button" type="button">
+          <span class="button-icon">▶</span>
+          开始测速
+        </button>
+      </section>
+
+      <section class="metrics">
+        <article class="metric-card primary">
+          <span class="label">下载速度</span>
+          <strong id="downloadSpeed">--</strong>
+          <span id="downloadSpeedAlt" class="unit">-- MB/s</span>
+        </article>
+        <article class="metric-card">
+          <span class="label">延迟</span>
+          <strong id="latency">--</strong>
+          <span class="unit">ms</span>
+        </article>
+        <article class="metric-card">
+          <span class="label">位置</span>
+          <strong id="locationText">--</strong>
+          <span class="unit">经纬度</span>
+        </article>
+        <article class="metric-card">
+          <span class="label">网络 / 设备</span>
+          <strong id="networkText">--</strong>
+          <span id="deviceText" class="unit">--</span>
+        </article>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="progress-row">
+          <span id="statusText">准备就绪</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">History</p>
+            <h2>测速历史</h2>
+          </div>
+          <div class="history-actions">
+            <button id="exportHistory" class="ghost-button export-button" type="button">导出</button>
+            <button id="clearHistory" class="ghost-button" type="button">清空</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>下载</th>
+                <th>延迟</th>
+                <th>位置</th>
+                <th>网络</th>
+                <th>机型</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+          <p id="emptyState" class="empty">还没有测速记录。</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
